@@ -75,8 +75,9 @@
 
 <!-- part:work -->
 <section class="work" id="work">
-  <div class="work__top"><h2 class="work__h"><span class="sr">Work</span><span id="work-w"></span></h2>
-  <div class="work__s"><h3>Press any film to watch it</h3><p>They climb on their own. <span class="hov">Grab a column and throw it. The letters too.</span></p></div></div>
+  <div class="work__top"><h2 class="work__h"><span class="sr">Our work</span><span class="script" aria-hidden="true">our</span><span id="work-w" aria-hidden="true"></span></h2>
+  <div class="work__s"><h3>Press any film to watch it</h3><button class="btn btn--line" type="button" id="work-stop">Stop and show all</button></div>
+  <img class="work__cam" src="media/warhol/obj-0.webp" alt="" width="375" height="800" loading="lazy" decoding="async" draggable="false"></div>
   <div class="grid" id="grid"></div>
 </section>
 <!-- /part:work -->
@@ -155,7 +156,7 @@
 
 <dialog class="player" id="player" aria-labelledby="player-t">
   <video id="player-v" controls playsinline preload="none"></video>
-  <div class="player__row"><h2 id="player-t"></h2><p><button class="btn" type="button" data-book>Start a film</button> <button class="btn btn--line" type="button" data-close>Close</button></p></div>
+  <div class="player__row"><div><h2 id="player-t"></h2><p class="player__k" id="player-k"></p></div><p><button class="btn" type="button" data-book>Start a film</button> <button class="btn btn--line" type="button" data-close>Close</button></p></div>
 </dialog>
 
 <dialog class="pick" id="pick" aria-labelledby="pick-t">

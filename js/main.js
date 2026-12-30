@@ -6,7 +6,7 @@ const part = (name, f) => { try { return f(); } catch (e) { console.warn(name, e
 
 // ---------- the player
 const player = $('#player'), pv = $('#player-v'); let back = null;
-function openFilm(f, from) { back = from; $('#player-t').textContent = f.title; pv.loop = !!f.loop; pv.src = f.src || `media/films/${f.slug}.mp4`; pv.poster = f.poster || `media/posters/${f.slug}.jpg`; player.showModal(); pv.play().catch(() => {}); }
+function openFilm(f, from) { back = from; $('#player-t').textContent = f.title; $('#player-k').textContent = f.kind || ''; pv.loop = !!f.loop; pv.src = f.src || `media/films/${f.slug}.mp4`; pv.poster = f.poster || `media/posters/${f.slug}.jpg`; player.showModal(); pv.play().catch(() => {}); }
 player.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); back?.focus?.({ preventScroll: true }); });
 player.addEventListener('click', e => { if (e.target === player || e.target.closest('[data-close]')) player.close(); });
 $$('[data-reel]').forEach(b => b.addEventListener('click', () => openFilm({ title: 'The showreel', src: innerWidth > 900 ? 'media/reel-1080.mp4' : 'media/reel-720.mp4', poster: 'media/posters/reel.jpg' }, b)));

@@ -1,28 +1,29 @@
-/* Work: a masonry wall of films in voxel blocks on a faint grid, with voxel objects between them. Loaded after css/site.css. --cu is one cube; js/room.js sets --w, a block's width.
-   z-index 2 lifts it above the page's paper grain, so nothing lies on a film. */
-.work{z-index:2;padding:calc(110*var(--u)) 0 calc(60*var(--u));background:repeating-linear-gradient(30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),repeating-linear-gradient(-30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),var(--k);color:var(--c);overflow:clip}
-.work__top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--pad);margin-bottom:calc(44*var(--u))}
-.work__h{line-height:0}#work-w{display:flex;gap:calc(16*var(--u));width:calc(600*var(--u))}
+/* Work: the films, bare, in a wall that climbs by itself. Loaded after css/site.css. js/room.js sets --w, a film's width.
+   z-index 2 lifts it above the page's paper grain, so nothing lies on a film. The voxel idea lives only in the heading: the letters, the grid behind them, one camera on the line. */
+.work{z-index:2;padding:calc(84*var(--u)) 0 calc(70*var(--u));background:var(--k);color:var(--c);overflow:clip;--side:max(var(--pad),calc((100% - 1680px)/2))}
+/* the heading band: a faint grid, and a cream line the letters and the camera stand on */
+.work__top{position:relative;display:flex;align-items:flex-end;gap:calc(34*var(--u));padding:calc(70*var(--u)) var(--side) 0;margin-top:calc(-70*var(--u));background:repeating-linear-gradient(30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),repeating-linear-gradient(-30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px)}
+.work__top::after{content:"";position:absolute;left:var(--side);right:var(--side);bottom:0;height:2px;background:var(--c)}
+.work__h{position:relative;line-height:0;padding-bottom:calc(24*var(--u));margin-right:auto}#work-w{display:flex;gap:calc(13*var(--u));width:calc(480*var(--u))}
+.work__h .script{position:absolute;left:calc(-6*var(--u));bottom:calc(100% - 26*var(--u));font-size:calc(64*var(--u));line-height:1;transform:rotate(-7deg);transform-origin:0 100%;pointer-events:none}
 /* a letter: it can be picked up and thrown. Sideways drags belong to the letter, up and down still scrolls the page on a phone. */
 .wl{position:relative;z-index:3;flex:1 1 0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}.wl.held{cursor:grabbing;z-index:4}.wl svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
-.work__s{max-width:calc(330*var(--u));min-width:250px;color:var(--s)}.work__s h3{color:var(--c);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(24px,calc(30*var(--u)));line-height:1;margin-bottom:8px;text-wrap:balance}
-.grid{--cu:11px;--bev:1px;position:relative;margin:0 var(--pad);overflow:clip;overflow-clip-margin:0px}
-.vox{--dep:var(--cu);position:absolute;left:0;top:0;width:var(--w);display:block;text-decoration:none;color:var(--k);will-change:transform;outline-offset:-4px}
-.vox__b{display:block;position:relative;padding:var(--cu) var(--cu) 0;background-color:var(--ink);transition:transform .22s steps(4)}
-/* the frame: small cubes of one material, each with its own edge of light, a shaded edge and a soft shine */
-.vox:not(.vox--art) .vox__b{background-image:radial-gradient(circle at 32% 30%,rgba(255,255,255,.3),transparent 46%),linear-gradient(90deg,rgba(255,255,255,.36) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.34) calc(100% - var(--bev))),linear-gradient(rgba(255,255,255,.36) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.34) calc(100% - var(--bev)));background-size:var(--cu) var(--cu)}
-/* the block's two sides, the same material in shade */
-.vox__b::before,.vox__b::after{content:"";position:absolute;transform-origin:0 0;transition:width .22s steps(4),height .22s steps(4)}
-.vox__b::before{left:100%;top:0;width:var(--dep);height:100%;transform:skewY(45deg);background:repeating-linear-gradient(transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),var(--ink)}
-.vox__b::after{left:0;top:100%;width:100%;height:var(--dep);transform:skewX(45deg);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),var(--ink)}
-.vox__pic{display:block;position:relative;overflow:hidden;background:var(--d)}.vox__pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vox video{opacity:0}.vox video.on{opacity:1}
-.vox b{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*var(--cu));padding:0 var(--cu);height:calc(5*var(--cu));background:var(--ink);border-top:2px solid rgba(0,0,0,.28);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(21px,calc(25*var(--u)));line-height:.95;word-spacing:.09em}
-.vox b i{font-weight:600;font-stretch:92%;text-transform:none;font-size:14px;white-space:nowrap;word-spacing:0}
-.vox--art{pointer-events:none}.vox--art .vox__b{background:none}.vox--art .vox__b::before,.vox--art .vox__b::after{content:none}.vox--art .vox__pic{background:none}.vox--art .vox__pic>*{object-fit:contain}.grid{-webkit-user-select:none;user-select:none}.grid.grabbing,.grid.grabbing .vox{cursor:grabbing}.vox--art .vox__b{padding:0}
-@media(hover:hover){.vox:not(.vox--art):hover{z-index:1}.vox:not(.vox--art):hover .vox__b{transform:translate(-7px,-7px);--dep:calc(var(--cu)*1.5)}}
-.vox:focus-visible{z-index:1}.still .vox__b,.still .vox__b::before,.still .vox__b::after{transition:none}
-@media(max-width:1023px){#work-w{width:min(52vw,440px)}}
+.work__s{padding-bottom:calc(26*var(--u))}.work__s h3{color:var(--c);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(24px,calc(30*var(--u)));line-height:1;margin-bottom:14px;white-space:nowrap}
+.work__s .btn{min-height:44px}.work__s .btn[hidden]{display:none}
+.work__cam{flex:none;width:auto;height:calc(232*var(--u));margin-bottom:calc(-5*var(--u));pointer-events:none;-webkit-user-select:none;user-select:none}
+
+/* the wall. Its sides keep 8px spare so a focus ring is never cut. */
+.grid{position:relative;margin:calc(44*var(--u)) calc(var(--side) - 8px) 0;overflow:clip;overflow-clip-margin:0px;-webkit-user-select:none;user-select:none}.grid.grabbing,.grid.grabbing .film{cursor:grabbing}
+.still .grid,.work.is-still .grid{overflow:visible}
+.film{position:absolute;left:0;top:0;width:var(--w);display:block;color:var(--c);text-decoration:none;will-change:transform}
+.film__pic{display:block;position:relative;overflow:hidden;background:var(--d)}.film__pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{opacity:0}.film video.on{opacity:1}
+.film b{display:block;margin-top:14px;font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(20px,calc(24*var(--u)));line-height:1;word-spacing:.09em;transition:color .16s ease-out}
+.film i{display:block;margin-top:6px;font-style:normal;font-size:14px;line-height:1.4;color:var(--s)}
+@media(hover:hover){.film:hover b{color:var(--r)}}.film:active b{color:var(--r)}
+.film:focus-visible{outline:3px solid var(--r);outline-offset:4px}.still .film b{transition:none}
+
+@media(max-width:1023px){.work__cam{display:none}#work-w{width:min(46vw,400px)}.work__h .script{font-size:min(7vw,58px)}}
 @media(max-width:700px){
-.work{padding:84px 0 40px}.work__top{display:block;margin-bottom:26px}#work-w{width:min(78vw,350px);gap:8px}.work__s{margin-top:20px;max-width:none}
-.grid{--cu:7px;--bev:1px;margin:0 12px}.vox b{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;height:calc(8*var(--cu));font-size:16.5px;line-height:.98}.vox b i{font-size:13px;line-height:1.1}
+.work{padding:64px 0 44px;--side:20px}.work__top{display:block;padding-top:64px;margin-top:-64px}#work-w{width:min(70vw,300px);gap:8px}.work__h{padding-bottom:22px}.work__h .script{font-size:44px;bottom:calc(100% - 16px)}
+.work__s{padding-bottom:22px}.work__s h3{font-size:24px;margin-bottom:12px}.grid{margin-top:30px}.film b{font-size:20px}
 }
