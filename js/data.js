@@ -56,12 +56,12 @@ export const STYLES = ['Hyperreal', '2D cartoon', '3D animation', 'Anime', 'Line
 // To take a brand off the wall, delete its b(...) entry.
 const b = (slug, name, logo = 0, tile = '#ffffff') => ({ slug, name, logo, tile });
 export const BRANDS = [
-  b('chandukaka-saraf', 'Chandukaka Saraf', 1), b('boost', 'Boost'), b('closeup', 'Closeup'), b('dashverse', 'Dashverse', 1), b('hint', 'HINT'),
-  b('magnum', 'Magnum'), b('senco', 'Senco', 1), b('agaro', 'Agaro', 1), b('ageasy', 'AGEasy', 1), b('air-arabia', 'Air Arabia', 1, '#d71920'),
-  b('air-india', 'Air India', 1), b('amazon', 'Amazon', 1), b('azim-premji-foundation', 'Azim Premji Foundation', 1), b('bru', 'BRU'), b('maruti-suzuki', 'Maruti Suzuki', 1),
-  b('indian-idol', 'Indian Idol'), b('dbs-bank', 'DBS Bank'), b('gm-modular', 'GM Modular', 1), b('horlicks', 'Horlicks', 1), b('kuku', 'Kuku', 1),
-  b('idp', 'IDP', 1), b('jio-studios', 'Jio Studios'), b('kosol', 'Kosol Energie', 1), b('mahindra', 'Mahindra', 1), b('mci', 'MCI', 1),
+  b('chandukaka-saraf', 'Chandukaka Saraf', 1), b('boost', 'Boost', 1, '#e5322d'), b('closeup', 'Closeup', 1, '#fa0001'), b('dashverse', 'Dashverse', 1, '#0b0b10'), b('hint', 'HINT'),
+  b('magnum', 'Magnum', 1, '#1b130d'), b('senco', 'Senco', 1), b('agaro', 'Agaro', 1), b('ageasy', 'AGEasy', 1), b('air-arabia', 'Air Arabia', 1),
+  b('air-india', 'Air India', 1), b('amazon', 'Amazon', 1), b('azim-premji-foundation', 'Azim Premji Foundation', 1), b('bru', 'BRU', 1), b('maruti-suzuki', 'Maruti Suzuki', 1),
+  b('indian-idol', 'Indian Idol', 1), b('dbs-bank', 'DBS Bank', 1), b('gm-modular', 'GM Modular', 1), b('horlicks', 'Horlicks', 1), b('kuku', 'Kuku', 1),
+  b('idp', 'IDP', 1), b('jio-studios', 'Jio Studios', 1), b('kosol', 'Kosol Energie', 1), b('mahindra', 'Mahindra', 1), b('mci', 'MCI', 1),
   b('milton', 'Milton', 1), b('mobikwik', 'MobiKwik', 1), b('mrf', 'MRF', 1, '#ed1c24'), b('myfitness', 'MyFitness', 1, '#00aeef'), b('nambiar', 'Nambiar', 1),
-  b('oleev', 'Oleev', 1), b('parachute', 'Parachute'), b('reliance-trends', 'Reliance Trends', 1, '#111827'), b('shein', 'SHEIN'), b('allen', 'Allen', 1, '#0266da'),
+  b('oleev', 'Oleev', 1), b('parachute', 'Parachute', 1), b('reliance-trends', 'Reliance Trends', 1, '#111827'), b('shein', 'SHEIN', 1), b('allen', 'Allen', 1, '#0266da'),
   b('tata-motors', 'Tata Motors', 1, '#00529c'), b('tbrx', 'TBRX', 1, '#061649'), b('xyxx', 'XYXX', 1, '#000000'), b('yes-madam', 'Yes Madam', 1), b('zee5', 'ZEE5', 1, '#191921'),
 ];
