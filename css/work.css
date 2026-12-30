@@ -1,24 +1,24 @@
-/* Work: a masonry wall of films in voxel blocks. Loaded after css/site.css. --cu is one cube; js/room.js sets --w, a block's width.
+/* Work: a masonry wall of films in voxel blocks on a faint grid, with voxel objects between them. Loaded after css/site.css. --cu is one cube; js/room.js sets --w, a block's width.
    z-index 2 lifts it above the page's paper grain, so nothing lies on a film. */
-.work{z-index:2;padding:calc(110*var(--u)) 0 calc(60*var(--u));background:var(--k);color:var(--c);overflow:clip}
+.work{z-index:2;padding:calc(110*var(--u)) 0 calc(60*var(--u));background:repeating-linear-gradient(30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),repeating-linear-gradient(-30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),var(--k);color:var(--c);overflow:clip}
 .work__top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--pad);margin-bottom:calc(44*var(--u))}
 .work__h{line-height:0}#work-w{display:flex;gap:calc(16*var(--u));width:calc(600*var(--u))}
 /* a letter: it can be picked up and thrown. Sideways drags belong to the letter, up and down still scrolls the page on a phone. */
 .wl{position:relative;z-index:3;flex:1 1 0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}.wl.held{cursor:grabbing;z-index:4}.wl svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
 .work__s{max-width:calc(330*var(--u));min-width:250px;color:var(--s)}.work__s h3{color:var(--c);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(24px,calc(30*var(--u)));line-height:1;margin-bottom:8px;text-wrap:balance}
-.grid{--cu:14px;--bev:2px;position:relative;margin:0 var(--pad);overflow:clip;overflow-clip-margin:0px}
+.grid{--cu:11px;--bev:1px;position:relative;margin:0 var(--pad);overflow:clip;overflow-clip-margin:0px}
 .vox{--dep:var(--cu);position:absolute;left:0;top:0;width:var(--w);display:block;text-decoration:none;color:var(--k);will-change:transform;outline-offset:-4px}
 .vox__b{display:block;position:relative;padding:var(--cu) var(--cu) 0;background-color:var(--ink);transition:transform .22s steps(4)}
-/* the frame: cubes in two inks, like a two-colour print, each lit from the top left */
-.vox:not(.vox--art) .vox__b{background-image:linear-gradient(90deg,rgba(255,255,255,.42) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.28) calc(100% - var(--bev))),linear-gradient(rgba(255,255,255,.42) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.28) calc(100% - var(--bev))),conic-gradient(var(--ink2) 25%,transparent 0 50%,var(--ink2) 0 75%,transparent 0);background-size:var(--cu) var(--cu),var(--cu) var(--cu),calc(2*var(--cu)) calc(2*var(--cu))}
-/* the block's two sides, in the second ink */
+/* the frame: small cubes of one material, each with its own edge of light, a shaded edge and a soft shine */
+.vox:not(.vox--art) .vox__b{background-image:radial-gradient(circle at 32% 30%,rgba(255,255,255,.3),transparent 46%),linear-gradient(90deg,rgba(255,255,255,.36) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.34) calc(100% - var(--bev))),linear-gradient(rgba(255,255,255,.36) var(--bev),transparent var(--bev),transparent calc(100% - var(--bev)),rgba(0,0,0,.34) calc(100% - var(--bev)));background-size:var(--cu) var(--cu)}
+/* the block's two sides, the same material in shade */
 .vox__b::before,.vox__b::after{content:"";position:absolute;transform-origin:0 0;transition:width .22s steps(4),height .22s steps(4)}
-.vox__b::before{left:100%;top:0;width:var(--dep);height:100%;transform:skewY(45deg);background:repeating-linear-gradient(transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),var(--ink2)}
-.vox__b::after{left:0;top:100%;width:100%;height:var(--dep);transform:skewX(45deg);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),color-mix(in srgb,var(--ink2) 52%,#000)}
+.vox__b::before{left:100%;top:0;width:var(--dep);height:100%;transform:skewY(45deg);background:repeating-linear-gradient(transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.38)),var(--ink)}
+.vox__b::after{left:0;top:100%;width:100%;height:var(--dep);transform:skewX(45deg);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--cu) - 2px),rgba(0,0,0,.4) calc(var(--cu) - 2px) var(--cu)),linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),var(--ink)}
 .vox__pic{display:block;position:relative;overflow:hidden;background:var(--d)}.vox__pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vox video{opacity:0}.vox video.on{opacity:1}
-.vox b{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*var(--cu));padding:0 var(--cu);height:calc(4*var(--cu));background:var(--ink);border-top:2px solid rgba(0,0,0,.28);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(21px,calc(25*var(--u)));line-height:.95;word-spacing:.09em}
+.vox b{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*var(--cu));padding:0 var(--cu);height:calc(5*var(--cu));background:var(--ink);border-top:2px solid rgba(0,0,0,.28);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(21px,calc(25*var(--u)));line-height:.95;word-spacing:.09em}
 .vox b i{font-weight:600;font-stretch:92%;text-transform:none;font-size:14px;white-space:nowrap;word-spacing:0}
-.vox--art{--ink:#ffe5d5;--ink2:#bfaca0;pointer-events:none}.grid{-webkit-user-select:none;user-select:none}.grid.grabbing,.grid.grabbing .vox{cursor:grabbing}.vox--art .vox__b{padding:0}
+.vox--art{pointer-events:none}.vox--art .vox__b{background:none}.vox--art .vox__b::before,.vox--art .vox__b::after{content:none}.vox--art .vox__pic{background:none}.vox--art .vox__pic>*{object-fit:contain}.grid{-webkit-user-select:none;user-select:none}.grid.grabbing,.grid.grabbing .vox{cursor:grabbing}.vox--art .vox__b{padding:0}
 @media(hover:hover){.vox:not(.vox--art):hover{z-index:1}.vox:not(.vox--art):hover .vox__b{transform:translate(-7px,-7px);--dep:calc(var(--cu)*1.5)}}
 .vox:focus-visible{z-index:1}.still .vox__b,.still .vox__b::before,.still .vox__b::after{transition:none}
 @media(max-width:1023px){#work-w{width:min(52vw,440px)}}

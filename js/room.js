@@ -1,20 +1,22 @@
-// Work: a masonry wall of films in two-ink voxel blocks, with voxel pop prints between them. Each column climbs by itself, and a column can be grabbed and thrown.
-// The four letters of the heading can be grabbed and thrown too; they find their way home. Nothing ever lies on a film.
+// Work: a masonry wall of films in voxel blocks, each in one quiet material, with voxel objects from a film set standing between them on a faint grid.
+// Each column climbs by itself, and a column can be grabbed and thrown. The four letters of the heading can be grabbed and thrown too; they find their way home. Nothing ever lies on a film.
 import { FILMS } from './data.js'; import { linker } from './films.js'; import { every, near, state, clamp } from './tick.js';
-const POS = { rizta: '42% 50%', teen: '40% 50%' }, RATIO = { wide: 9 / 16, square: 1, tall: 5 / 4 }, INKS = ['#fb4e2b', '#a9e3cf', '#f7cf3d', '#ef7fae', '#f39a2c', '#58bdb6'], INK2 = ['#f7cf3d', '#ef7fae', '#58bdb6', '#a9e3cf', '#fb4e2b', '#f39a2c'], PACE = [1, .74, 1.16, .86];
-// The voxel pop prints between the films: which film each one follows, and its shape (height over width).
-const SCENES = [{ after: 1, src: 'media/warhol/pop-0.webp', r: 1 }, { after: 3, src: 'media/warhol/pop-1.webp', r: 3 / 2 }, { after: 5, src: 'media/warhol/pop-2.webp', r: 2 / 3 }, { after: 8, src: 'media/warhol/pop-3.webp', r: 5 / 4 }, { after: 10, src: 'media/warhol/pop-4.webp', r: 1 }];
-// The word WORK, one letter at a time, built from cubes: a front in one ink, a top in a second, a paper side.
-const MAP = ['10001 01110 11110 10001', '10001 10001 10001 10010', '10001 10001 10001 10100', '10101 10001 11110 11000', '10101 10001 10100 10100', '11011 10001 10010 10010', '10001 01110 10001 10001'], WAY = [['#fb4e2b', '#f7cf3d'], ['#ef7fae', '#a9e3cf'], ['#f7cf3d', '#58bdb6'], ['#a9e3cf', '#ef7fae']];
-const sign = el => { const q = 10, d = 7; el.innerHTML = WAY.map(([front, top], n) => { const out = [], at = (a, b) => a >= 0 && a < 5 && MAP[b]?.[n * 6 + a] === '1';
-  for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) { if (!at(x, y)) continue; const X = x * q, Y = y * q + d;
-    if (!at(x, y - 1)) out.unshift(`<path d="M${X} ${Y}l${d} ${-d}h${q}l${-d} ${d}z" fill="${top}" stroke="#000" stroke-width=".8"/>`); if (!at(x + 1, y)) out.unshift(`<path d="M${X + q} ${Y}l${d} ${-d}v${q}l${-d} ${d}z" fill="#ffe5d5" stroke="#000" stroke-width=".8"/>`);
-    out.push(`<path d="M${X} ${Y}h${q}v${q}h${-q}z" fill="${front}" stroke="#000" stroke-width=".8"/>`); }
-  return `<span class="wl"><svg viewBox="-1 -1 ${5 * q + d + 2} ${7 * q + d + 2}" aria-hidden="true">${out.join('')}</svg></span>`; }).join(''); };
+// one material for each block: bone, brick, ochre, sage, denim, stone
+const POS = { rizta: '42% 50%', teen: '40% 50%' }, RATIO = { wide: 9 / 16, square: 1, tall: 5 / 4 }, INKS = ['#e6dccf', '#c5503c', '#d6ae45', '#8db3a0', '#6f8fb8', '#b9a79b'], PACE = [1, .74, 1.16, .86];
+// The voxel objects between the films: which film each one follows, and its shape (height over width).
+const SCENES = [{ after: 1, src: 'media/warhol/obj-0.webp', r: 1.45 }, { after: 3, src: 'media/warhol/obj-4.webp', r: 1.09 }, { after: 5, src: 'media/warhol/obj-2.webp', r: .58 }, { after: 8, src: 'media/warhol/obj-1.webp', r: 1.45 }, { after: 10, src: 'media/warhol/obj-3.webp', r: 1.45 }];
+// The word WORK, one letter at a time, built from small bone-white cubes: every cell of a letter is four cubes, each a touch lighter or darker than the next, with a lit top and a shaded side.
+const MAP = ['10001 01110 11110 10001', '10001 10001 10001 10010', '10001 10001 10001 10100', '10101 10001 11110 11000', '10101 10001 10100 10100', '11011 10001 10010 10010', '10001 01110 10001 10001'];
+const tone = (c, k) => '#' + c.map(v => Math.round(clamp(v * k, 0, 255)).toString(16).padStart(2, '0')).join(''), BONE = [236, 226, 213];
+const sign = el => { const q = 5, d = 6, line = 'stroke="#000" stroke-opacity=".5" stroke-width=".45"'; el.innerHTML = [0, 1, 2, 3].map(n => { const out = [], at = (a, b) => a >= 0 && a < 10 && MAP[b >> 1]?.[n * 6 + (a >> 1)] === '1';
+  for (let y = 0; y < 14; y++) for (let x = 0; x < 10; x++) { if (!at(x, y)) continue; const X = x * q, Y = y * q + d, k = ((x * 7 + y * 13 + n * 5) * 2654435761 >>> 0) % 100 / 100;
+    if (!at(x, y - 1)) out.unshift(`<path d="M${X} ${Y}l${d} ${-d}h${q}l${-d} ${d}z" fill="${tone(BONE, 1.05 + k * .03)}" ${line}/>`, `<path d="M${X + d / 2} ${Y - d / 2}h${q}" ${line}/>`); if (!at(x + 1, y)) out.unshift(`<path d="M${X + q} ${Y}l${d} ${-d}v${q}l${-d} ${d}z" fill="${tone(BONE, .5 + k * .08)}" ${line}/>`, `<path d="M${X + q + d / 2} ${Y - d / 2}v${q}" ${line}/>`);
+    out.push(`<path d="M${X} ${Y}h${q}v${q}h${-q}z" fill="${tone(BONE, .8 + k * .16)}" ${line}/>`, `<path d="M${X + .9} ${Y + 3.6}v-2.7h2.7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`); }
+  return `<span class="wl"><svg viewBox="-1 -1 ${10 * q + d + 2} ${14 * q + d + 2}" aria-hidden="true">${out.join('')}</svg></span>`; }).join(''); };
 export function room(openFilm) {
   const work = document.getElementById('work'), grid = document.getElementById('grid'), link = linker(openFilm), tiles = []; sign(document.getElementById('work-w'));
   FILMS.forEach((f, i) => {
-    const a = link(document.createElement('a'), f), pos = POS[f.slug] || '50% 50%'; a.className = 'vox'; a.draggable = false; a.dataset.slug = f.slug; a.style.setProperty('--ink', INKS[i % INKS.length]); a.style.setProperty('--ink2', INK2[i % INK2.length]); a.setAttribute('aria-label', `Watch ${f.title}, ${f.kind}`);
+    const a = link(document.createElement('a'), f), pos = POS[f.slug] || '50% 50%'; a.className = 'vox'; a.draggable = false; a.dataset.slug = f.slug; a.style.setProperty('--ink', INKS[i % INKS.length]); a.setAttribute('aria-label', `Watch ${f.title}, ${f.kind}`);
     a.innerHTML = `<span class="vox__b"><span class="vox__pic"><img src="media/posters/${f.slug}.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:${pos}"><video muted loop playsinline preload="none" style="object-position:${pos}"></video></span><b><span>${f.title}</span><i>${f.kind}</i></b></span>`; tiles.push({ el: a, r: RATIO[f.shape] || RATIO.wide, slug: f.slug, v: a.querySelector('video') });
     SCENES.filter(s => s.after === i).forEach(s => { const e = document.createElement('div'); e.className = 'vox vox--art'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = `<span class="vox__b"><span class="vox__pic"><img src="${s.src}" alt="" loading="lazy" decoding="async" draggable="false"></span></span>`; tiles.push({ el: e, r: s.r }); }); });
   tiles.forEach(t => { t.pic = t.el.querySelector('.vox__pic'); grid.append(t.el); });
