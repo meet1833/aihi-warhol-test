@@ -1,5 +1,5 @@
 import { CONFIG, SERVICES, SHOTS } from './data.js'; import { every, near, state } from './tick.js';
-import { peel } from './peel.js'; import { intro } from './intro.js'; import { hero, logos } from './hero.js'; import { quote } from './quote.js'; import { serve } from './serve.js'; import { room } from './room.js'; import { burst } from './burst.js'; import { faces } from './faces.js'; import { mirror } from './mirror.js'; import { foot, idle } from './end.js';
+import { peel } from './peel.js'; import { intro } from './intro.js'; import { hero, logos } from './hero.js'; import { quote } from './quote.js'; import { serve } from './serve.js'; import { room } from './room.js'; import { faces } from './faces.js'; import { mirror } from './mirror.js'; import { foot, idle, eyed } from './end.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 // One part failing must never take the rest of the page with it.
 const part = (name, f) => { try { return f(); } catch (e) { console.warn(name, e); return null; } };
@@ -24,8 +24,8 @@ const send = () => { const d = new FormData(form), g = k => (d.get(k) || '').toS
 form.addEventListener('submit', e => { e.preventDefault(); at ? send() : step(1); }); go.addEventListener('click', () => at ? send() : step(1)); prev.addEventListener('click', () => at === 1 ? step(0) : pick.close()); pick.addEventListener('click', e => { if (e.target === pick) pick.close(); }); pick.addEventListener('close', () => back?.focus?.({ preventScroll: true }));
 
 // ---------- the page
-logos(); const first = part('hero', hero), pl = part('stickers', peel); part('ethos', quote); const rows = part('services', serve); const climb = part('work', () => room(openFilm)), shots = part('imagine and shoot', () => burst(openFilm)), fc = part('faces', faces), wall = part('mirror', mirror); part('foot', foot); const walk = part('idle', idle);
-const nav = $('#nav'), links = $$('.nav a[href^="#"]:not(.nav__logo):not([data-book])'), secs = links.map(a => $(a.getAttribute('href'))), ethos = $('#way'), top = $('#top'), last = $('#foot'); let y0 = scrollY, was = -2; const holds = (s, a, b) => { const r = s.getBoundingClientRect(); return r.top < innerHeight * a && r.bottom > innerHeight * b; };
+logos(); const first = part('hero', hero), pl = part('stickers', peel); part('ethos', quote); const rows = part('services', serve); const climb = part('work', () => room(openFilm)), shots = null, fc = part('faces', faces), wall = part('mirror', mirror); part('foot', foot); part('nav logo', () => eyed(document.getElementById('nav-logo'), () => root.classList.contains('past') && !root.classList.contains('feet'), false)); const walk = part('idle', idle);
+const nav = $('#nav'), links = $$('.nav a[href^="#"]:not(.nav__logo):not([data-book])'), secs = links.map(a => $(a.getAttribute('href'))), ethos = $('#way'), top = $('#top'), last = $('#foot'), flogo = $('#foot-logo'); let y0 = scrollY, was = -2; const holds = (s, a, b) => { const r = s.getBoundingClientRect(); return r.top < innerHeight * a && r.bottom > innerHeight * b; };
 // The Shot of the month card waits for a moment with nothing written under its corner: after the Ethos sentence has cleared it and before What we make reaches it. A screen with no such moment (a phone, an upright tablet) shows it on the Ethos page as before.
 let nook = null; addEventListener('resize', () => { nook = null; }); document.fonts.ready.then(() => { nook = null; });
 const inked = e => { if (!e) return []; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].filter(q => q.width > 1 && q.height > 1); };
@@ -36,8 +36,8 @@ const clear = () => { const top = ethos.getBoundingClientRect().top;
     const hi = Math.min(innerHeight * .5, ...above.map(x => x[0])), lo = Math.max(-ethos.offsetHeight, ...below.map(x => x[1]));
     nook = hi - lo >= 90 ? { lo, hi } : { old: true }; }
   return nook.old ? holds(ethos, .5, .75) : top < nook.hi && top > nook.lo; };
-every(() => { const y = scrollY, h = innerHeight; if (Math.abs(y - y0) > 6) { nav.classList.toggle('away', y > y0 && y > 120); y0 = y; } nav.classList.toggle('solid', y > 60); root.classList.toggle('past', y > top.offsetHeight * .62); root.classList.toggle('end', last.getBoundingClientRect().top < h * .6);
+every(() => { const y = scrollY, h = innerHeight; if (Math.abs(y - y0) > 6) { nav.classList.toggle('away', y > y0 && y > 120); y0 = y; } nav.classList.toggle('solid', y > 60); root.classList.toggle('past', y > top.offsetHeight * .62); root.classList.toggle('end', last.getBoundingClientRect().top < h * .6); const fl = flogo?.getBoundingClientRect(); root.classList.toggle('feet', !!fl && fl.top < h && fl.bottom > 0);
   if (!card.hidden) card.classList.toggle('off', !clear());
-  let on = -1; secs.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= h * .4 && r.bottom > h * .4) on = i; }); if (on !== was) { was = on; links.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); } });
+  let on = -1; secs.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= h * .4 && r.bottom > h * .4) on = i; }); if (y + h >= root.scrollHeight - 2) on = secs.indexOf(last); if (on !== was) { was = on; links.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); } });
 intro(() => { first?.place?.(); setTimeout(() => { if (!seen()) { card.classList.add('off'); card.hidden = false; } }, 1200); }, first);
 window.__aihi = { first, rows, climb, shots, faces: fc, wall, walk, choose, step, state, peel: pl };

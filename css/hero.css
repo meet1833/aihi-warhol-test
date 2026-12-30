@@ -1,7 +1,7 @@
 /* The first screen: a soft red curtain far behind the logo, out of focus. Loaded after css/site.css. */
 /* The picture is much wider than the screen and already blurred, so it is only a calm fall of red light with nothing to read in it. It fades to black by itself at the sides and the bottom. */
-.hero__red{--rw:max(150vw,calc(var(--vh)*2.1));position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.15;transition:opacity 1.6s ease .1s,transform 2.2s var(--out) .1s;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.hero__red img{position:absolute;left:50%;top:-6%;width:var(--rw);height:auto;max-width:none;margin-left:calc(var(--rw)/-2);transform-origin:50% 0;animation:red-sway 13s ease-in-out -6.5s infinite alternate paused}
+.hero__red{--rw:max(150vw,calc(var(--vh)*2.1));position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.15;transition:opacity 1.6s ease .1s,transform 2.2s var(--out) .1s;-webkit-mask-image:linear-gradient(#000 30%,transparent 86%),linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 30%,transparent 86%),linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-composite:intersect}
+.hero__red img{position:absolute;left:50%;top:-20%;width:var(--rw);height:auto;max-width:none;margin-left:calc(var(--rw)/-2);transform-origin:50% 0;animation:red-sway 13s ease-in-out -6.5s infinite alternate paused}
 /* one quiet motion: the curtain leans a little, like cloth in a slow draught. js/hero.js lets it run only while the first screen is in view */
 .hero__red.sway img{animation-play-state:running}
 @keyframes red-sway{from{transform:skewX(-.45deg)}to{transform:skewX(.45deg)}}

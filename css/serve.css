@@ -1,5 +1,6 @@
 /* What we make: five ink bands on black. Each band has its own ink and its own print texture, shows only its title, and pops open when pointed at, focused or tapped. Loaded after css/site.css. */
-.serve{padding:calc(132*var(--u)) 0 calc(124*var(--u))}
+/* overflow-anchor: while one band opens and another shuts, the bands between them shift for a moment. A browser that anchors scrolling to what is on screen would follow that shift and jerk the page, so nothing in here may be used as the anchor. */
+.serve{padding:calc(132*var(--u)) 0 calc(124*var(--u));overflow-anchor:none}
 .serve__h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px 40px;padding:0 var(--pad);margin-bottom:calc(46*var(--u))}
 .serve h2{font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(133*var(--u));line-height:.86;letter-spacing:-.01em}
 .serve__h p{font-size:max(17px,calc(19*var(--u)))}

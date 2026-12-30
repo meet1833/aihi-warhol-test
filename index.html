@@ -33,8 +33,8 @@
 
 <header class="nav" id="nav">
   <nav class="nav__l" aria-label="Main"><a href="#way">Ethos</a><a href="#services">Services</a><a href="#work">Work</a></nav>
-  <a class="nav__logo" href="#top" aria-label="AIHI Studios, back to the top"><svg viewBox="0 0 923 640" data-logo aria-hidden="true"></svg></a>
-  <div class="nav__r"><a href="#services" data-book>Start a film</a></div>
+  <a class="nav__logo" href="#top" aria-label="AIHI Studios, back to the top"><svg viewBox="0 0 923 640" id="nav-logo" aria-hidden="true"></svg></a>
+  <div class="nav__r"><a href="#foot">Contact us</a></div>
 </header>
 
 <main id="main">
@@ -68,7 +68,7 @@
 
 <!-- part:serve -->
 <section class="serve" id="services">
-  <header class="serve__h"><h2>What we make</h2><p>Five kinds of work. Each one opens as you scroll past it.</p></header>
+  <header class="serve__h"><h2>What we make</h2><p>Five kinds of work. <span class="serve__m">Point at one and it opens.</span><span class="serve__f">Each one opens as you scroll past it.</span></p></header>
   <ul class="serve__l" id="serve"></ul>
 </section>
 <!-- /part:serve -->
@@ -81,26 +81,6 @@
   <div class="grid" id="grid"></div>
 </section>
 <!-- /part:work -->
-
-<!-- part:frames -->
-<section class="frames" id="frames">
-  <h2 class="sr">Imagine and shoot</h2>
-  <div class="halves" id="halves">
-    <article class="half half--a" data-side="imagine">
-      <h3>Imagine</h3>
-      <div class="half__box"><div class="half__back"></div><div class="half__print"><img class="main" src="media/warhol/board.webp" alt="A storyboard sheet drawn in pencil: six frames of a man with a small film camera, from a wide shot down to his boots, with arrows for the camera moves." width="984" height="1006" draggable="false" decoding="async"></div></div>
-      <div class="half__say"><p>The crowd, the storm, the city that isn’t there. Drawn first, then built with AI and directed like a set.</p><button class="btn btn--line" type="button" aria-expanded="false">Shoot the board</button></div>
-      <img class="peel peel--lips" data-drag src="media/warhol/lips.webp" alt="" width="548" height="536" draggable="false">
-    </article>
-    <article class="half half--b" data-side="shoot">
-      <h3>Shoot</h3>
-      <div class="half__box"><div class="half__back"></div><div class="half__print"><img class="main" src="media/warhol/half-a.webp" alt="A pop art print: a man in a red shirt points a small film camera at us, twice, on blue." width="984" height="1006" draggable="false" decoding="async"></div></div>
-      <div class="half__say"><p>Real people, real light and your real product, filmed by a real crew.</p><button class="btn btn--line" type="button" aria-expanded="false">Shoot the print</button></div>
-      <img class="peel peel--tea" data-drag src="media/warhol/tea.webp" alt="" width="428" height="552" draggable="false">
-    </article>
-  </div>
-</section>
-<!-- /part:frames -->
 
 <!-- part:faces -->
 <section class="faces" id="faces">

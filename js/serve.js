@@ -15,12 +15,12 @@ const ROW = [13, 0, 48, 0, 24], TEX = [
 ];
 export function serve() {
   const list = document.getElementById('serve'); if (!list) return null;
-  const root = document.documentElement, still = () => state.still || root.classList.contains('still'), phone = matchMedia('(max-width:700px)');
+  const root = document.documentElement, still = () => state.still || root.classList.contains('still'), phone = matchMedia('(max-width:700px)'), touchy = matchMedia('(hover:none),(max-width:700px)');
   const rows = SERVICES.map((s, i) => { const li = document.createElement('li'); li.className = 'sv'; li.style.setProperty('--ink', s.ink); li.style.setProperty('--n', i);
     li.innerHTML = `<i class="sv__ink" aria-hidden="true"></i><i class="sv__t" aria-hidden="true"><svg preserveAspectRatio="xMaxYMin slice" focusable="false"><path fill="currentColor"/></svg></i><h3 class="sv__h"><button type="button" id="sv-b${i}" aria-expanded="false" aria-controls="sv-p${i}"><span>${s.name}</span></button></h3><div class="sv__p" id="sv-p${i}" inert><span class="sv__pic"><img data-src="media/warhol/svc-${i}.webp" alt="" width="560" height="560" decoding="async"></span><p class="sv__say">${s.line}</p><p class="sv__do"><a class="btn sv__go" href="#work">Our work<span class="sr">: ${s.name}</span></a></p></div>`;
     li.addEventListener('scroll', () => { li.scrollTop = 0; }); list.append(li);
     return { li, b: li.querySelector('button'), p: li.querySelector('.sv__p'), t: li.querySelector('.sv__t'), pic: li.querySelector('.sv__pic'), x: 0, y: 0 }; });
-  let at = -1, hov = -1, by = '', px = -1, py = -1, ptr = -1e9, got = false, shown = false, rz = 0, sy = scrollY;
+  let at = -1, hov = -1, by = '', px = -1, py = -1, ptr = -1e9, got = false, shown = false, rz = 0, sy = scrollY, st = 0;
   const idx = el => { const li = el instanceof Element ? el.closest('.sv') : null; return li ? rows.findIndex(r => r.li === li) : -1; };
   // Only one band is open at a time. -1 shuts them all.
   const open = i => { i = Number.isInteger(i) && i >= 0 && i < rows.length ? i : -1; if (i === at) return; if (i >= 0) show(); at = i; rows.forEach((r, k) => { const on = k === i; r.li.classList.toggle('on', on); r.b.setAttribute('aria-expanded', on); r.p.toggleAttribute('inert', !on); if (!on) r.x = r.y = 0; }); list.classList.toggle('has', i >= 0); };
@@ -36,13 +36,18 @@ export function serve() {
   size(); addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 160); }); document.fonts?.ready.then(size);
   const show = () => { if (!shown) { shown = true; list.classList.add('in'); } }; if (still()) show();
 
+  // The threshold is thick: the pointer has to be well inside the next band before that one takes over, and well clear of the list before the open one shuts. So a hand resting on the line between two bands never makes them flicker.
+  const point = (el, rest) => { const i = idx(el); if (i < 0 && el instanceof Node && list.contains(el)) return; if (i === hov) return;
+    if (!rest && i >= 0 && at >= 0 && i !== at) { const q = rows[i].li.getBoundingClientRect(), deep = i > at ? py - q.top : q.bottom - py; if (deep < clamp(q.height * .22, 10, 22)) return; }
+    if (i < 0 && at >= 0 && by === 'mouse') { const q = list.getBoundingClientRect(); if (px > q.left && px < q.right && py > q.top - 26 && py < q.bottom + 26) return; }
+    hov = i; if (i >= 0) { by = 'mouse'; open(i); } else if (by === 'mouse') open(-1); };
   // Mouse: a real move over a band opens it and a real move off the list shuts what the mouse opened. Bands sliding under a pointer that stays put change nothing.
-  addEventListener('pointermove', e => { if (e.pointerType === 'touch' || (e.clientX === px && e.clientY === py)) return; px = e.clientX; py = e.clientY; const i = idx(e.target); if ((i < 0 && e.target instanceof Node && list.contains(e.target)) || i === hov) return; hov = i; if (i >= 0) { by = 'mouse'; open(i); } else if (by === 'mouse') open(-1); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch' || (e.clientX === px && e.clientY === py)) return; px = e.clientX; py = e.clientY; point(e.target); }, { passive: true });
   root.addEventListener('pointerleave', e => { if (e.pointerType === 'touch' || hov < 0) return; hov = -1; if (by === 'mouse') open(-1); });
   // Keyboard: focus on a title opens its band, pressing it opens or shuts it, and tabbing out of the list shuts it. Focus that a press or a tap has just put there is left to the click.
   const stamp = () => { ptr = performance.now(); }; list.addEventListener('pointerdown', stamp, { passive: true }); list.addEventListener('pointerup', stamp, { passive: true });
   list.addEventListener('focusin', e => { show(); const i = idx(e.target); if (i < 0 || !e.target.matches('.sv__h button')) return; let key = performance.now() - ptr > 700; try { key = key || e.target.matches(':focus-visible'); } catch {} if (key) { by = 'key'; open(i); } });
-  list.addEventListener('focusout', () => setTimeout(() => { if (by === 'key' && !list.contains(document.activeElement)) open(-1); }));
+  list.addEventListener('focusout', () => setTimeout(() => { if (by === 'key' && !list.contains(document.activeElement)) { by = ''; open(-1); } }));
   // Touch: a tap on a band opens it, a second tap shuts it. A mouse press only ever opens.
   list.addEventListener('click', e => { const i = idx(e.target); if (i < 0 || e.target.closest('a')) return; if (!e.detail) { by = 'key'; open(at === i ? -1 : i); } else if (mouse.touch) { by = 'touch'; open(at === i ? -1 : i); } else { by = 'mouse'; hov = i; open(i); } });
 
@@ -50,7 +55,10 @@ export function serve() {
     if (!got && near(list, innerHeight)) { got = true; rows.forEach(r => { const im = r.pic.firstChild; im.src = im.dataset.src; }); size(); }
     if (!shown && near(list, -Math.min(160, innerHeight * .2))) show();
     // Scrolling: an unseen pointer rests on the middle of the screen. The band that passes under it opens, the way it would under a real one, and the next takes over as it arrives.
-    if (scrollY !== sy) { sy = scrollY; if (by !== 'key' && near(list, 0)) { const q = list.getBoundingClientRect(), p = (innerHeight * .5 - q.top) / q.height, i = p >= 0 && p < 1 ? Math.min(rows.length - 1, Math.floor(p * rows.length)) : -1; if (i !== at && (i >= 0 || by === 'scroll')) { by = 'scroll'; hov = -1; open(i); } } }
+    // That is for touch screens only. The open band keeps its turn until the middle of the screen is well past its edge (.3 of a band), so a finger resting on a line between two bands never flips them back and forth.
+    // With a mouse nothing opens by scrolling: when the page comes to rest, the band under the pointer opens, as if the mouse had just moved there.
+    if (scrollY !== sy) { sy = scrollY; if (!touchy.matches) st = t; else if (by !== 'key' && near(list, 0)) { const q = list.getBoundingClientRect(), n = rows.length, f = (innerHeight * .5 - q.top) / q.height * n, keep = by === 'scroll' && at >= 0 && f > at - .3 && f < at + 1.3, i = keep ? at : f >= 0 && f < n ? Math.floor(f) : -1; if (i !== at && (i >= 0 || by === 'scroll')) { by = 'scroll'; hov = -1; open(i); } } }
+    else if (st && t - st > 140) { st = 0; if (px >= 0 && !mouse.touch && by !== 'key' && near(list, 0)) { hov = -2; point(document.elementFromPoint(px, py), true); if (hov === -2) hov = at; } }
     if (at < 0 || still() || !near(list, 0)) return;
     // the open picture leans a little towards the pointer
     const r = rows[at], q = r.li.getBoundingClientRect(), live = !mouse.touch && hov === at, k = 1 - Math.exp(-dt / 150);
