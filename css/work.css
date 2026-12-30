@@ -1,13 +1,12 @@
 /* Work: the films, bare, in a wall that climbs by itself. Loaded after css/site.css. js/room.js sets --w, a film's width.
-   z-index 2 lifts it above the page's paper grain, so nothing lies on a film. The voxel idea lives only in the heading: the letters, the grid behind them, one camera on the line. */
+   z-index 2 lifts it above the page's paper grain, so nothing lies on a film. The heading is plain type in the Ethos style, on a faint grid, with one camera on the line. */
 .work{z-index:2;padding:calc(84*var(--u)) 0 calc(70*var(--u));background:var(--k);color:var(--c);overflow:clip;--side:max(var(--pad),calc((100% - 1680px)/2))}
 /* the heading band: a faint grid, and a cream line the letters and the camera stand on */
 .work__top{position:relative;display:flex;align-items:flex-end;gap:calc(34*var(--u));padding:calc(70*var(--u)) var(--side) 0;margin-top:calc(-70*var(--u));background:repeating-linear-gradient(30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px),repeating-linear-gradient(-30deg,transparent 0 94px,rgba(255,229,213,.07) 94px 96px)}
 .work__top::after{content:"";position:absolute;left:var(--side);right:var(--side);bottom:0;height:2px;background:var(--c)}
-.work__h{position:relative;line-height:0;padding-bottom:calc(24*var(--u));margin-right:auto}#work-w{display:flex;gap:calc(13*var(--u));width:calc(480*var(--u))}
-.work__h .script{position:absolute;left:calc(-6*var(--u));bottom:calc(100% - 26*var(--u));font-size:calc(64*var(--u));line-height:1;transform:rotate(-7deg);transform-origin:0 100%;pointer-events:none}
-/* a letter: it can be picked up and thrown. Sideways drags belong to the letter, up and down still scrolls the page on a phone. */
-.wl{position:relative;z-index:3;flex:1 1 0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}.wl.held{cursor:grabbing;z-index:4}.wl svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.work__h{position:relative;margin-right:auto;padding-bottom:calc(26*var(--u));font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(82*var(--u));line-height:.9;color:var(--r);white-space:nowrap}
+/* a letter of WORK: it can be picked up and thrown. Sideways drags belong to the letter, up and down still scrolls the page on a phone. */
+.wl{display:inline-block;position:relative;z-index:3;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;will-change:transform}.wl.held{cursor:grabbing;z-index:4}
 .work__s{padding-bottom:calc(26*var(--u))}.work__s h3{color:var(--c);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(24px,calc(30*var(--u)));line-height:1;margin-bottom:14px;white-space:nowrap}
 .work__s .btn{min-height:44px}.work__s .btn[hidden]{display:none}
 .work__cam{flex:none;width:auto;height:calc(232*var(--u));margin-bottom:calc(-5*var(--u));pointer-events:none;-webkit-user-select:none;user-select:none}
@@ -22,8 +21,8 @@
 @media(hover:hover){.film:hover b{color:var(--r)}}.film:active b{color:var(--r)}
 .film:focus-visible{outline:3px solid var(--r);outline-offset:4px}.still .film b{transition:none}
 
-@media(max-width:1023px){.work__cam{display:none}#work-w{width:min(46vw,400px)}.work__h .script{font-size:min(7vw,58px)}}
+@media(max-width:1023px){.work__cam{display:none}}
 @media(max-width:700px){
-.work{padding:64px 0 44px;--side:20px}.work__top{display:block;padding-top:64px;margin-top:-64px}#work-w{width:min(70vw,300px);gap:8px}.work__h{padding-bottom:22px}.work__h .script{font-size:44px;bottom:calc(100% - 16px)}
+.work{padding:64px 0 44px;--side:20px}.work__top{display:block;padding-top:64px;margin-top:-64px}.work__h{padding-bottom:20px;font-size:60px}
 .work__s{padding-bottom:22px}.work__s h3{font-size:24px;margin-bottom:12px}.grid{margin-top:30px}.film b{font-size:20px}
 }

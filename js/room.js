@@ -6,14 +6,8 @@ const POS = { rizta: '42% 50%', teen: '40% 50%' }, RATIO = { wide: 9 / 16, squar
 // which films stand in which column, top to bottom, for three columns, two and one; and how fast each column climbs, in pixels a second
 const ORDER = { 3: [['seltos', 'nambiar', 'victoris', 'oshompurno', 'spacer'], ['savdhaan', 'rizta', 'coffee'], ['jungle', 'creatine', 'teen']], 2: [['seltos', 'nambiar', 'victoris', 'coffee', 'spacer', 'oshompurno'], ['savdhaan', 'jungle', 'rizta', 'creatine', 'teen']], 1: [['seltos', 'jungle', 'savdhaan', 'victoris', 'teen', 'rizta', 'oshompurno', 'creatine', 'spacer', 'coffee', 'nambiar']] };
 const SHARE = { 3: [5, 4, 3], 2: [5, 4], 1: [1] }, PACE = { 3: [18, 14, 22], 2: [18, 14], 1: [24] }, HOME = { wide: 0, square: 1, tall: 2 };
-// The word WORK, one letter at a time, built from small bone-white cubes: every cell of a letter is four cubes, each a touch lighter or darker than the next, with a lit top and a shaded side.
-const MAP = ['10001 01110 11110 10001', '10001 10001 10001 10010', '10001 10001 10001 10100', '10101 10001 11110 11000', '10101 10001 10100 10100', '11011 10001 10010 10010', '10001 01110 10001 10001'];
-const tone = (c, k) => '#' + c.map(v => Math.round(clamp(v * k, 0, 255)).toString(16).padStart(2, '0')).join(''), BONE = [236, 226, 213];
-const sign = el => { const q = 5, d = 6, line = 'stroke="#000" stroke-opacity=".5" stroke-width=".45"'; el.innerHTML = [0, 1, 2, 3].map(n => { const out = [], at = (a, b) => a >= 0 && a < 10 && MAP[b >> 1]?.[n * 6 + (a >> 1)] === '1';
-  for (let y = 0; y < 14; y++) for (let x = 0; x < 10; x++) { if (!at(x, y)) continue; const X = x * q, Y = y * q + d, k = ((x * 7 + y * 13 + n * 5) * 2654435761 >>> 0) % 100 / 100;
-    if (!at(x, y - 1)) out.unshift(`<path d="M${X} ${Y}l${d} ${-d}h${q}l${-d} ${d}z" fill="${tone(BONE, 1.05 + k * .03)}" ${line}/>`, `<path d="M${X + d / 2} ${Y - d / 2}h${q}" ${line}/>`); if (!at(x + 1, y)) out.unshift(`<path d="M${X + q} ${Y}l${d} ${-d}v${q}l${-d} ${d}z" fill="${tone(BONE, .5 + k * .08)}" ${line}/>`, `<path d="M${X + q + d / 2} ${Y - d / 2}v${q}" ${line}/>`);
-    out.push(`<path d="M${X} ${Y}h${q}v${q}h${-q}z" fill="${tone(BONE, .8 + k * .16)}" ${line}/>`, `<path d="M${X + .9} ${Y + 3.6}v-2.7h2.7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`); }
-  return `<span class="wl"><svg viewBox="-1 -1 ${10 * q + d + 2} ${14 * q + d + 2}" aria-hidden="true">${out.join('')}</svg></span>`; }).join(''); };
+// The heading is set in type. The four letters of WORK are separate pieces, so each can be picked up and thrown.
+const sign = el => { el.innerHTML = [...'Work'].map(c => `<span class="wl">${c}</span>`).join(''); };
 export function room(openFilm) {
   const work = document.getElementById('work'), grid = document.getElementById('grid'), stop = document.getElementById('work-stop'), link = linker(openFilm); sign(document.getElementById('work-w'));
   const tiles = FILMS.map(f => { const a = link(document.createElement('a'), f), pos = POS[f.slug] || '50% 50%'; a.className = 'film'; a.draggable = false; a.dataset.slug = f.slug; a.setAttribute('aria-label', `Watch ${f.title}, ${f.kind}`);
