@@ -1,0 +1,49 @@
+/* Eye see You: the wall of brands, the cube and the camera. Loaded after css/site.css.
+   js/mirror.js sets --cube (half the cube's width on screen) and --box (the same once it is the camera).
+   z-index 2 lifts the part above the page's paper grain, so nothing lies over the logos or the camera picture. */
+.mirror{z-index:2;height:var(--vh);min-height:max(calc(680*var(--u)),600px);overflow:clip;background:var(--k);color:var(--c);--cube:calc(169*var(--u));--box:calc(201*var(--u))}
+.mirror canvas{position:absolute;inset:0;width:100%;height:100%}
+.mirror video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+
+/* the heading: three cut-out words, one each side of the cube and one across it. The side words step out when the cube needs the room. */
+.mirror h2{position:absolute;z-index:2;inset:0;pointer-events:none;font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(104*var(--u));line-height:1}
+.mirror h2 span{position:absolute;top:50%;left:min(24%,calc(50% - var(--box)*1.22 - .75em - 20px));transform:translate(-50%,-50%);color:var(--c);-webkit-text-stroke:calc(13*var(--u)) var(--k);paint-order:stroke fill;transition:opacity .3s}
+.mirror h2 span:last-child{left:max(76%,calc(50% + var(--box)*1.22 + .75em + 20px))}
+.mirror h2 span.script{left:50%;transform:translate(-50%,-54%) rotate(-6deg);text-transform:none;font-size:calc(190*var(--u));color:var(--r);-webkit-text-stroke-width:calc(12*var(--u))}
+
+/* the words and the buttons, on a plate at the foot of the wall */
+.mirror__do{position:absolute;z-index:3;left:50%;bottom:calc(28*var(--u));transform:translateX(-50%);width:min(calc(100% - 2*var(--pad)),max(600px,calc(600*var(--u))));padding:20px 28px 24px;background:var(--k);outline:1px solid var(--m);outline-offset:-6px;text-align:center}
+.mirror__do p{margin:0 auto 14px;max-width:56ch;text-wrap:balance}
+.mirror__do div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.mirror__do div[hidden]{display:none}
+.mirror__do .btn--line{background:var(--k)}
+
+/* the count before the photo, and the flash */
+.mirror__n{position:absolute;z-index:4;left:50%;top:calc(50% - var(--box));transform:translate(-50%,-64%) rotate(-5deg);pointer-events:none;font-weight:850;font-stretch:62%;font-size:calc(230*var(--u));line-height:.8;color:var(--r);-webkit-text-stroke:calc(16*var(--u)) var(--k);paint-order:stroke fill}
+.mirror__n:empty{display:none}
+.mirror__flash{position:absolute;z-index:6;inset:0;background:#fff;opacity:0;pointer-events:none}
+.still .mirror h2 span{transition:none}
+
+/* no WebGL: the brands as a plain list */
+.mirror--plain{height:auto;min-height:0;padding:calc(130*var(--u)) var(--pad) calc(96*var(--u));text-align:center}
+.mirror--plain canvas,.mirror--plain video,.mirror--plain .mirror__n,.mirror--plain .mirror__flash{display:none}
+.mirror--plain h2{position:static;display:flex;justify-content:center;align-items:center;gap:.16em}
+.mirror--plain h2 span,.mirror--plain h2 span.script{position:static;transform:none;-webkit-text-stroke:0}
+.mirror--plain h2 span.script{transform:rotate(-6deg);font-size:1.7em}
+.mirror--plain ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.12em .7em;max-width:calc(1180*var(--u));margin:calc(46*var(--u)) auto calc(40*var(--u));font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:max(22px,calc(40*var(--u)));line-height:1.12}
+.mirror--plain li:nth-child(even){color:var(--s)}
+.mirror--plain .mirror__do{position:static;transform:none;width:auto;max-width:none;padding:0;outline:0}
+.mirror--plain .mirror__do p{margin-bottom:0}
+
+@media(min-width:701px){.mirror.is-live h2 span.script{opacity:0}}
+@media(max-width:1023px){.mirror h2{font-size:calc(130*var(--u))}.mirror h2 span{left:calc((50% - var(--box))/2)}.mirror h2 span:last-child{left:calc(100% - (50% - var(--box))/2)}}
+/* an upright window: the cube fills the middle, so the heading sits in one line above it */
+@media(min-width:701px) and (max-aspect-ratio:1/1){.mirror h2{font-size:calc(170*var(--u))}.mirror h2 span{top:17%;left:20%}.mirror h2 span:last-child{left:80%}.mirror h2 span.script{top:17%;font-size:calc(270*var(--u))}.mirror.is-live h2 span.script{opacity:1}}
+/* a short window: the plate is one low bar, so it never hides the foot of the cube */
+@media(min-width:701px) and (max-height:879px),(min-width:1700px) and (max-height:939px){.mirror:not(.mirror--plain) .mirror__do{display:flex;align-items:center;gap:22px;bottom:18px;width:min(calc(100% - 2*var(--pad)),max(820px,calc(820*var(--u))));padding:16px 18px 16px 28px;text-align:left}.mirror:not(.mirror--plain) .mirror__do p{flex:1 1 0;margin:0;max-width:none}.mirror:not(.mirror--plain) .mirror__do div{flex:none;flex-wrap:nowrap}}
+@media(min-width:701px) and (max-width:900px) and (max-height:879px){.mirror:not(.mirror--plain) .mirror__do{gap:16px;padding-left:22px}.mirror:not(.mirror--plain) .mirror__do .btn{padding:0 16px}}
+@media(max-width:700px){
+.mirror{min-height:620px}.mirror h2{font-size:min(16vw,70px)}.mirror h2 span{top:21%;left:17%;-webkit-text-stroke-width:8px}.mirror h2 span:last-child{left:83%}.mirror h2 span.script{top:21%;font-size:min(23vw,100px);-webkit-text-stroke-width:8px}
+.mirror__do{bottom:14px;width:calc(100% - 24px);max-width:none;padding:16px 16px 18px}.mirror__do p{font-size:14px;margin-bottom:12px}.mirror__do div{flex-wrap:nowrap;gap:8px}.mirror__do .btn{flex:1 1 auto;min-width:0;min-height:48px;padding:0 6px;font-size:17px;white-space:nowrap}
+.mirror__n{font-size:132px;-webkit-text-stroke-width:11px}
+.mirror--plain{padding:96px var(--pad) 70px}.mirror--plain h2 span,.mirror--plain h2 span.script{top:auto;-webkit-text-stroke-width:0}.mirror--plain ul{margin:28px auto 0;font-size:24px}
+}

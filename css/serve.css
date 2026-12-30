@@ -1,0 +1,72 @@
+/* What we make: five ink bands on black. Each band has its own ink and its own print texture, shows only its title, and pops open when pointed at, focused or tapped. Loaded after css/site.css. */
+.serve{padding:calc(132*var(--u)) 0 calc(124*var(--u))}
+.serve__h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px 40px;padding:0 var(--pad);margin-bottom:calc(46*var(--u))}
+.serve h2{font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(133*var(--u));line-height:.86;letter-spacing:-.01em}
+.serve__h p{font-size:max(17px,calc(19*var(--u)))}
+/* the line under the heading says "point" where there is a pointer and "tap" where there is none */
+.serve__f{display:none}@media(hover:none){.serve__m{display:none}.serve__f{display:inline}}
+
+/* The list never changes height, so nothing under it moves: it always has room for four shut bands (--hs each) and one open band (--ho). With none open the five share that room. */
+.serve__l{--hs:calc(96*var(--u));--ho:calc(336*var(--u));--gap:calc(7*var(--u));--tab:calc(14*var(--u));--pic:calc(262*var(--u));--tw:calc(600*var(--u));--th:calc(400*var(--u));
+display:flex;flex-direction:column;gap:var(--gap);height:calc(4*var(--hs) + var(--ho) + 4*var(--gap))}
+.sv{position:relative;isolation:isolate;flex:1 1 0px;min-height:0;overflow:hidden;overflow:clip;color:var(--c);transition:flex-grow .26s ease,flex-basis .26s ease,color .1s .06s}
+.sv.on{flex:0 0 var(--ho);color:var(--k);transition:flex-grow .58s var(--snap),flex-basis .58s var(--snap),color .1s}
+.serve__l.has .sv:not(.on){color:var(--t)}
+
+/* the ink: a tab on the left edge until the band opens, then it floods the whole band (it is a little wider than the band, so the flood lands on the right edge instead of creeping up to it) */
+.sv__ink{position:absolute;z-index:-2;inset:0 -6% 0 0;background:var(--ink);transform:translateX(calc(-100% + var(--tab)));transition:transform .2s cubic-bezier(.3,.7,.4,1)}
+.sv.on .sv__ink{transform:none;transition:transform .5s var(--out)}
+/* the texture: printed in the band's ink on black, overprinted in black once the ink is in */
+.sv__t{position:absolute;z-index:-1;right:0;top:calc((var(--ho) - var(--th))/2);width:var(--tw);height:var(--th);color:var(--ink);transform-origin:100% calc((var(--th) - var(--ho))/2);transition:color .1s .05s,transform .26s ease}
+.sv__t svg{display:block;width:100%;height:100%;transform-origin:100% 50%}
+.sv.on .sv__t{color:var(--k);transition:color .12s .1s,transform .3s var(--out)}
+/* a shut band is not as tall as a band at rest: --z (set by js/serve.js) scales its texture from the top right corner of the band until whole rows fit */
+.serve__l.has .sv:not(.on) .sv__t{transform:scale(var(--z,1))}
+/* as the band opens the texture swells and settles back, so its rows end up where they were drawn */
+.sv.on .sv__t svg{animation:sv-d .64s both}
+@keyframes sv-d{0%{scale:1;animation-timing-function:cubic-bezier(.2,.7,.3,1)}34%{scale:1.13;animation-timing-function:ease-in-out}70%{scale:.988;animation-timing-function:ease-in-out}100%{scale:1}}
+
+/* the title is the button. Shut, it sits in the middle of the band; open, it keeps to the top strip. --fit is set by js/serve.js when a longer title needs smaller letters. */
+.sv__h{position:absolute;inset:0 0 auto;height:100%;transition:height .26s ease}
+.sv.on .sv__h{height:var(--hs);transition:height .58s var(--snap)}
+.sv__h button{display:flex;align-items:center;width:100%;height:100%;padding:0 var(--pad);text-align:left;font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(84*var(--u)*var(--fit,1));line-height:.9;letter-spacing:-.005em;word-spacing:.06em;white-space:nowrap;outline:0;-webkit-tap-highlight-color:transparent}
+.sv__h span{display:block;padding:.07em .1em .01em;margin-left:-.1em}
+.sv__h button:focus-visible span{outline:3px solid currentColor;outline-offset:1px}
+
+/* the open part: picture, line, link. Shut, it is hidden from everyone. */
+.sv__p{position:absolute;z-index:1;inset:var(--hs) 0 auto;height:calc(var(--ho) - var(--hs));display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;row-gap:calc(18*var(--u));padding:calc(2*var(--u)) var(--pad) calc(34*var(--u));visibility:hidden;pointer-events:none;transition:visibility 0s .16s}
+.sv.on .sv__p{visibility:visible;transition:none}
+.sv__say,.sv__do{opacity:0;transform:translateY(calc(20*var(--u)));transition:opacity .1s,transform 0s .16s}
+.sv__say{max-width:calc(600*var(--u));font-size:max(17px,calc(27*var(--u)));line-height:1.26;font-weight:500;text-wrap:balance}
+.sv.on .sv__say{opacity:1;transform:none;transition:opacity .25s .16s,transform .55s var(--out) .16s}
+.sv.on .sv__do{opacity:1;transform:none;transition:opacity .25s .24s,transform .6s var(--snap) .24s}
+.sv__go{display:inline-flex;align-items:center;gap:.6em;text-decoration:none;background:var(--k);color:var(--c)}
+.sv.on .sv__go{pointer-events:auto}.sv .sv__go:focus-visible{outline-color:var(--k)}
+.sv__go::after{content:"";width:.5em;height:.5em;margin-top:-.28em;border:solid currentColor;border-width:0 .16em .16em 0;transform:rotate(45deg);transition:transform .25s var(--snap)}
+@media(hover:hover){.sv__go:hover::after{transform:translateY(.22em) rotate(45deg)}}
+.sv__pic{position:absolute;left:54%;top:calc((var(--ho) - var(--pic))/2 - var(--hs));width:var(--pic);height:var(--pic)}
+.sv__pic img{width:100%;height:100%;object-fit:cover;background:var(--c);border:calc(9*var(--u)) solid var(--c);opacity:0;transform:rotate(-18deg) scale(.5);transition:opacity .1s,transform 0s .16s}
+.sv:nth-child(even) .sv__pic img{transform:rotate(16deg) scale(.5)}
+.sv.on .sv__pic img{opacity:1;transform:rotate(-5deg);transition:opacity .1s .1s,transform .62s var(--snap) .1s}
+.sv.on:nth-child(even) .sv__pic img{transform:rotate(4deg)}
+
+/* arriving: tabs, titles and swatches come in one band after the other */
+.serve__l:not(.in) .sv__ink{clip-path:inset(100% 0 0)}.serve__l:not(.in) .sv__h span{opacity:0}.serve__l:not(.in) .sv__t{translate:100% 0}
+.in .sv__ink{animation:sv-a .5s var(--out) calc(var(--n)*70ms) backwards}.in .sv__h span{animation:sv-b .7s var(--out) calc(var(--n)*70ms + 40ms) backwards}.in .sv__t{animation:sv-c .8s var(--out) calc(var(--n)*70ms + 90ms) backwards}
+@keyframes sv-a{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes sv-b{from{opacity:0;translate:0 60%}}@keyframes sv-c{from{translate:100% 0}}
+.still .sv,.still .sv *{transition-delay:0s!important}
+
+/* tablets */
+@media(max-width:1023px){
+.serve__l{--hs:64px;--ho:304px;--gap:5px;--tab:10px;--pic:196px;--tw:400px;--th:340px}
+.sv__h button{font-size:calc(50px*var(--fit,1))}.sv__p{row-gap:14px;padding-bottom:24px}.sv__say{max-width:min(310px,42vw)}.sv__pic{left:52%}.sv__pic img{border-width:7px}
+}
+/* phones: the open band stacks picture, line and link. The texture runs down beside the picture and stops above the words. */
+@media(max-width:700px){
+.serve{padding:84px 0 80px}.serve h2{font-size:min(17.4vw,76px)}.serve__h{margin-bottom:26px}
+.serve__l{--pic:min(46vw,200px);--ho:calc(var(--pic) + 244px);--tab:8px;--tw:32vw;--th:calc(var(--hs) + var(--pic))}
+.sv__t{top:0;transform-origin:100% 0}.sv__t svg{transform-origin:100% 0}
+.sv__h button{font-size:calc(min(12.3vw,50px)*var(--fit,1))}
+.sv__p{justify-content:flex-start;row-gap:0;padding:6px var(--pad) 22px}
+.sv__pic{position:relative;left:auto;top:auto;flex:none;margin-bottom:16px}.sv__say{max-width:none;font-size:18px}.sv__do{margin-top:14px}
+}

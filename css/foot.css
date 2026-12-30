@@ -1,0 +1,34 @@
+/* The last screen: Say AIHI on the left, four stickers on the right, the small links under them. Nothing here moves. Loaded after css/site.css. */
+.foot{position:relative;z-index:2;margin-top:calc(60*var(--u));background:var(--r);color:var(--k);overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:calc(40*var(--u));padding:calc(70*var(--u)) var(--pad) 0}
+.foot__wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:calc(60*var(--u));fill:var(--r)}.foot ::selection{background:var(--k);color:var(--r)}
+
+/* the words: black over a cream ink that sits a little off, like the stickers */
+.foot__hi{position:relative;justify-self:start;margin-left:.016em;padding-top:.33em;text-shadow:-.016em -.014em 0 var(--c);font-weight:850;font-stretch:62%;font-size:calc(452*var(--u));line-height:.72;letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap}
+.foot__hi .script{position:absolute;left:.06em;top:-.03em;font-size:.47em;letter-spacing:0;text-transform:none;color:var(--c);-webkit-text-stroke:.06em var(--k);paint-order:stroke fill;stroke-linejoin:round;text-shadow:none;transform:rotate(-7deg);transform-origin:0 100%}
+
+/* the stickers: paper, one flat ink, and a black layer printed a little off. Where each one sits is fixed. */
+.foot__stick{position:relative;width:calc(500*var(--u));aspect-ratio:470/424}
+.foot__s{position:absolute;pointer-events:none}.foot__s a{display:block;pointer-events:auto;-webkit-tap-highlight-color:transparent}.foot__s a[href]:active{filter:brightness(.9)}.foot__s:has(a:focus-visible){z-index:1}
+/* a press counts only on the paper itself: the rounded link takes it, never the square corners of the drawing, so an overlapped neighbour keeps its own edge */
+.foot__s svg{width:100%;height:auto;overflow:visible;pointer-events:none}
+.foot__s .p{fill:#fff;stroke:var(--k);stroke-opacity:.22;stroke-width:1.2}.foot__s .i{fill:var(--ink)}.foot__s .w{fill:#fff}.foot__s .k{fill:var(--k)}.foot__s .o{fill:none;stroke:var(--k);stroke-width:8}.foot__s .m{stroke-width:15;stroke-linejoin:round}.foot__s .j{stroke-width:7;stroke-linejoin:round}.foot__s .w.j,.foot__s .v{stroke:#fff}.foot__s .k.j{stroke:var(--k)}
+.foot__s--in{--ink:var(--y);left:2.5%;top:.5%;width:45.5%;transform:rotate(-5deg)}.foot__s--in a{border-radius:21%}
+.foot__s--play{--ink:#8d6cc0;left:44.6%;top:4%;width:53.6%;transform:rotate(4deg)}.foot__s--play a{border-radius:22.7%/29.6%}
+.foot__s--mail{--ink:#ef7fae;left:1%;top:48%;width:53.2%;transform:rotate(3deg)}.foot__s--mail a{border-radius:11.7%/14.7%}
+.foot__s--cam{--ink:#a9e3cf;left:52.2%;top:46%;width:45.5%;transform:rotate(-6deg)}.foot__s--cam a{border-radius:28%}
+
+/* the small links. They sit above the big word on purpose: its tightly set letters carry an unseen box that reaches down over this row and would swallow the presses. */
+.foot__say{position:relative;z-index:1;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 calc(40*var(--u));margin-top:calc(46*var(--u));padding:calc(8*var(--u)) 0;border-top:1.5px solid var(--k);font-weight:600;font-size:max(15px,calc(16*var(--u)))}
+.foot__say ul{display:flex;flex-wrap:wrap;gap:0 calc(36*var(--u))}.foot__say a,.foot__say button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.foot__say br{display:none}
+@media(hover:hover){.foot__say a:hover,.foot__say button:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}}
+
+/* a printed edge */
+.foot__rule{grid-column:1/-1;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));height:16px;stroke:var(--k)}.foot__rule :first-child{stroke-width:8;stroke-dasharray:1.2 10.8}.foot__rule :last-child{stroke-width:16;stroke-dasharray:1.4 58.6}
+
+/* phones */
+@media(max-width:700px){
+.foot{margin-top:34px;grid-template-columns:minmax(0,1fr);padding:44px var(--pad) 0}.foot__wave{height:34px}
+.foot__hi{font-size:min(57vw,300px)}
+.foot__stick{width:min(100%,400px);margin-top:44px}
+.foot__say{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 14px;margin-top:40px;padding:6px 0 10px;font-size:16px}.foot__say ul{display:block;white-space:nowrap}.foot__say p{text-align:right;padding-bottom:12px;font-size:13.5px}.foot__say br{display:inline}
+}

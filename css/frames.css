@@ -1,0 +1,43 @@
+/* Imagine and Shoot. Loaded after css/site.css.
+   Two posters. js/burst.js shoots a hole in one and sets --hx, --hy (where the hole is, 0 to 1 across the poster) and --R (its radius in px). */
+.frames{padding:calc(116*var(--u)) 0 calc(120*var(--u));overflow-x:clip}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:calc(28*var(--u));width:calc(1160*var(--u));margin:0 auto}
+.half{position:relative;min-width:0}
+.half h3{font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:calc(82*var(--u));line-height:.9;margin-bottom:calc(18*var(--u))}
+
+/* the poster: the film still at the bottom, the paper over it, the film's name and link on top. It sits above the page grain, so nothing lies on the film. */
+.half__box{--hx:.5;--hy:.5;--R:120px;position:relative;z-index:2;isolation:isolate;aspect-ratio:984/1006}
+.half__print{position:absolute;inset:0;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.half__print .main,.half__paper{position:absolute;inset:0;width:100%;height:100%}
+.half__paper{display:none;pointer-events:none}.half.shot .half__paper{display:block}.half.shot .main{opacity:0}.half.back .main{opacity:1;z-index:8}
+.half__back{position:absolute;inset:0;visibility:hidden}.half.open .half__back{visibility:visible}.still .half .half__back{transition-duration:0s!important}
+.half__still{position:absolute;left:calc(var(--hx)*100%);top:calc(var(--hy)*100%);width:calc(var(--R)*2.32);height:calc(var(--R)*2.32);translate:-50% -50%;border-radius:50%;object-fit:cover;background:var(--d)}
+.half__film{position:absolute;z-index:3;left:calc(var(--hx)*100%);top:calc(var(--hy)*100%);translate:-50% -50%;display:grid;width:max-content;max-width:calc(var(--R)*1.52);text-align:center;opacity:0;scale:calc(var(--fit,1)*.84);transition:opacity .2s,scale .45s var(--snap)}
+.half.open .half__film{opacity:1;scale:var(--fit,1);transition-delay:.3s}.still .half.open .half__film{transition-delay:0s}
+.half__film p{display:grid;gap:.12em;padding:calc(var(--R)*.065) calc(var(--R)*.09) calc(var(--R)*.05);background:var(--k);color:var(--c)}
+.half__film b{font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:max(21px,calc(var(--R)*.185));line-height:.92;text-wrap:balance;word-spacing:.06em}
+.half__film i{font-size:max(12px,calc(var(--R)*.082));line-height:1.2;color:var(--s)}
+.half__go{display:grid;place-items:center;min-height:44px;padding:1px 14px 0;background:var(--r);color:var(--k);font-weight:800;font-stretch:70%;font-size:max(15px,calc(var(--R)*.105));text-transform:uppercase;text-decoration:none;white-space:nowrap;word-spacing:.09em;transition:background-color .15s}
+.half__go::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--R)*1.7);height:calc(var(--R)*1.7);translate:-50% -50%;border-radius:50%} /* the whole hole opens the film */
+.half__go:focus-visible{outline:3px solid var(--c);outline-offset:3px;box-shadow:0 0 0 3px var(--k)}.half__go:active{background:var(--c)}@media(hover:hover){.half__go:hover{background:var(--c)}}
+
+/* the words and the button under each poster */
+.half__say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(24*var(--u));align-items:start;margin-top:calc(20*var(--u));color:var(--q)}
+.half__say p{max-width:34ch;font-size:max(15px,calc(16*var(--u)))}
+.half__say .btn{min-width:11.2em;min-height:48px;padding:0 20px;font-size:max(16px,calc(18*var(--u)));color:var(--i);white-space:nowrap}@media(hover:hover){.half__say .btn:hover{color:var(--k)}}
+
+/* torn paper in the air, over the whole window, only while it flies */
+.sky{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none;display:none}
+
+/* the two stickers, one at the outer lower corner of each poster */
+.peel--lips{width:calc(150*var(--u));left:calc(-118*var(--u));top:calc(470*var(--u));rotate:-14deg}
+.peel--tea{width:calc(132*var(--u));right:calc(-112*var(--u));top:calc(452*var(--u));rotate:11deg}
+
+/* tablets */
+@media(max-width:1023px){.half__say{grid-template-columns:minmax(0,1fr);gap:14px}.half__say .btn{justify-self:start}}
+/* phones */
+@media(max-width:700px){
+.frames{padding:84px 0 96px}.halves{grid-template-columns:minmax(0,1fr);gap:64px;width:auto;margin:0 var(--pad)}
+.half h3{font-size:60px;margin-bottom:14px}.half__say{margin-top:16px}
+.peel--lips{width:min(88px,24vw);left:auto;right:-8px;top:-2px;rotate:12deg}.peel--tea{width:min(68px,19vw);right:-2px;top:-12px;rotate:-9deg}
+}

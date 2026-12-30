@@ -1,0 +1,2 @@
+// One way to open a film, wherever it is shown: its own link when data.js has one, else the player on this page.
+export const linker = openFilm => (a, f) => { a.href = f.url || `media/films/${f.slug}.mp4`; if (f.url) { a.target = '_blank'; a.rel = 'noopener'; } a.addEventListener('click', e => { if (f.url || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openFilm(f, a); }); return a; };
