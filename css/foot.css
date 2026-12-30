@@ -11,11 +11,11 @@
 /* the stickers: paper, one flat ink, and a black layer printed a little off. Where each one sits is fixed. */
 .foot__stick{position:relative;width:calc(500*var(--u));aspect-ratio:470/424}
 .foot__s{position:absolute;pointer-events:none}.foot__s a{display:block;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--snap)}
-/* a sticker answers the pointer: it lifts off the page and tips, and its two printed layers slide further apart. A press pushes it back down. */
-.foot__s svg g{transition:translate .3s var(--snap)}
-@media(hover:hover){.foot__s a:hover{transform:translateY(-7%) rotate(5deg) scale(1.08)}.foot__s:nth-child(even) a:hover{transform:translateY(-7%) rotate(-5deg) scale(1.08)}.foot__s a:hover svg>g:first-of-type{translate:-9px -7px}.foot__s a:hover svg>g:last-of-type{translate:6px 6px}.foot__s:has(a:hover){z-index:2}}
-.foot__s a:focus-visible{transform:translateY(-7%) rotate(5deg) scale(1.08)}.foot__s a:active{transform:scale(.94);transition-duration:.08s}.foot__s a:active svg>g{translate:0 0}
-.still .foot__s a,.still .foot__s svg g,.still .fe{transition:none}.foot__s:has(a:focus-visible){z-index:1}
+/* a sticker answers the pointer as one piece: the whole sticker jumps off the page, grows and tips, with a shadow under it. A press pushes it back down. */
+.foot__s a{--tip:7deg;transition:transform .5s cubic-bezier(.3,1.9,.4,1),filter .3s}.foot__s:nth-child(even) a{--tip:-7deg}
+@media(hover:hover){.foot__s a:hover{transform:translateY(-9%) rotate(var(--tip)) scale(1.16);filter:drop-shadow(0 14px 0 rgba(0,0,0,.28))}.foot__s:has(a:hover){z-index:2}}
+.foot__s a:focus-visible{transform:translateY(-9%) rotate(var(--tip)) scale(1.16)}.foot__s a:active{transform:scale(.92);filter:none;transition-duration:.08s}
+.still .foot__s a,.still .fe{transition:none}.foot__s:has(a:focus-visible){z-index:1}
 /* a press counts only on the paper itself: the rounded link takes it, never the square corners of the drawing, so an overlapped neighbour keeps its own edge */
 .foot__s svg{width:100%;height:auto;overflow:visible;pointer-events:none}
 .foot__s .p{fill:#fff;stroke:var(--k);stroke-opacity:.22;stroke-width:1.2}.foot__s .i{fill:var(--ink)}.foot__s .w{fill:#fff}.foot__s .k{fill:var(--k)}.foot__s .o{fill:none;stroke:var(--k);stroke-width:8}.foot__s .m{stroke-width:15;stroke-linejoin:round}.foot__s .j{stroke-width:7;stroke-linejoin:round}.foot__s .w.j,.foot__s .v{stroke:#fff}.foot__s .k.j{stroke:var(--k)}

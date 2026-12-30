@@ -47,3 +47,10 @@
 .mirror__n{font-size:132px;-webkit-text-stroke-width:11px}
 .mirror--plain{padding:96px var(--pad) 70px}.mirror--plain h2 span,.mirror--plain h2 span.script{top:auto;-webkit-text-stroke-width:0}.mirror--plain ul{margin:28px auto 0;font-size:24px}
 }
+
+/* the heading on the wall: the three words together on one black plate, high on the wall, so they read against any colour behind them */
+.mirror:not(.mirror--plain) h2{inset:auto;left:50%;top:max(84px,13%);transform:translateX(-50%);display:flex;align-items:center;gap:.2em;padding:.2em .44em .16em;background:var(--k);outline:1px solid var(--m);outline-offset:-6px;white-space:nowrap;font-size:calc(88*var(--u))}
+.mirror:not(.mirror--plain) h2 span,.mirror:not(.mirror--plain) h2 span:last-child{position:static;transform:none;opacity:1;-webkit-text-stroke:0;color:var(--c)}
+.mirror:not(.mirror--plain) h2 span.script{opacity:1;font-size:1.5em;line-height:.6;color:var(--r);transform:translateY(-.04em) rotate(-6deg);margin:0 .02em}
+@media(max-width:1023px){.mirror:not(.mirror--plain) h2{font-size:calc(120*var(--u))}}
+@media(max-width:700px){.mirror:not(.mirror--plain) h2{top:76px;font-size:min(12.5vw,54px)}}
