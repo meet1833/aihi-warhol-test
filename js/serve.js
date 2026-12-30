@@ -1,4 +1,4 @@
-// What we make: five ink bands on black. A band shows only its title until you point at it, focus it or tap it; then its ink floods in and its picture, line and link pop out.
+// What we make: five ink bands on black. A band shows only its title until it is scrolled to the middle of the screen, pointed at, focused or tapped; then its ink floods in and its picture, line and link pop out.
 import { SERVICES } from './data.js'; import { every, near, state, clamp } from './tick.js'; import { mouse } from './stickers.js';
 // A full circle is drawn as four quarter arcs: two half arcs go lopsided as soon as their numbers are rounded. s = 1 draws it the other way round, which cuts a hole.
 const R = v => Math.round(v * 10) / 10, disc = (x, y, r, s = 0) => { x = R(x); r = R(r); const u = s ? -r : r; return `M${R(x - r)} ${R(y)}a${r} ${r} 0 0 ${s} ${r} ${u} ${r} ${r} 0 0 ${s} ${r} ${-u} ${r} ${r} 0 0 ${s} ${-r} ${-u} ${r} ${r} 0 0 ${s} ${-r} ${u}z`; };
@@ -20,7 +20,7 @@ export function serve() {
     li.innerHTML = `<i class="sv__ink" aria-hidden="true"></i><i class="sv__t" aria-hidden="true"><svg preserveAspectRatio="xMaxYMin slice" focusable="false"><path fill="currentColor"/></svg></i><h3 class="sv__h"><button type="button" id="sv-b${i}" aria-expanded="false" aria-controls="sv-p${i}"><span>${s.name}</span></button></h3><div class="sv__p" id="sv-p${i}" inert><span class="sv__pic"><img data-src="media/warhol/svc-${i}.webp" alt="" width="560" height="560" decoding="async"></span><p class="sv__say">${s.line}</p><p class="sv__do"><a class="btn sv__go" href="#work">Our work<span class="sr">: ${s.name}</span></a></p></div>`;
     li.addEventListener('scroll', () => { li.scrollTop = 0; }); list.append(li);
     return { li, b: li.querySelector('button'), p: li.querySelector('.sv__p'), t: li.querySelector('.sv__t'), pic: li.querySelector('.sv__pic'), x: 0, y: 0 }; });
-  let at = -1, hov = -1, by = '', px = -1, py = -1, ptr = -1e9, got = false, shown = false, rz = 0;
+  let at = -1, hov = -1, by = '', px = -1, py = -1, ptr = -1e9, got = false, shown = false, rz = 0, sy = scrollY;
   const idx = el => { const li = el instanceof Element ? el.closest('.sv') : null; return li ? rows.findIndex(r => r.li === li) : -1; };
   // Only one band is open at a time. -1 shuts them all.
   const open = i => { i = Number.isInteger(i) && i >= 0 && i < rows.length ? i : -1; if (i === at) return; if (i >= 0) show(); at = i; rows.forEach((r, k) => { const on = k === i; r.li.classList.toggle('on', on); r.b.setAttribute('aria-expanded', on); r.p.toggleAttribute('inert', !on); if (!on) r.x = r.y = 0; }); list.classList.toggle('has', i >= 0); };
@@ -49,6 +49,8 @@ export function serve() {
   every((t, dt) => {
     if (!got && near(list, innerHeight)) { got = true; rows.forEach(r => { const im = r.pic.firstChild; im.src = im.dataset.src; }); size(); }
     if (!shown && near(list, -Math.min(160, innerHeight * .2))) show();
+    // Scrolling: an unseen pointer rests on the middle of the screen. The band that passes under it opens, the way it would under a real one, and the next takes over as it arrives.
+    if (scrollY !== sy) { sy = scrollY; if (by !== 'key' && near(list, 0)) { const q = list.getBoundingClientRect(), p = (innerHeight * .5 - q.top) / q.height, i = p >= 0 && p < 1 ? Math.min(rows.length - 1, Math.floor(p * rows.length)) : -1; if (i !== at && (i >= 0 || by === 'scroll')) { by = 'scroll'; hov = -1; open(i); } } }
     if (at < 0 || still() || !near(list, 0)) return;
     // the open picture leans a little towards the pointer
     const r = rows[at], q = r.li.getBoundingClientRect(), live = !mouse.touch && hov === at, k = 1 - Math.exp(-dt / 150);

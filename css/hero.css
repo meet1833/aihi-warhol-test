@@ -1,13 +1,23 @@
-/* The first screen: the red curtain behind the logo. Loaded after css/site.css. */
-/* It hangs from the top of the screen to just under the logo, a little wider than the logo (never wider than the screen, unless the screen is very short).
-   The picture fades to black by itself on three sides, so there is no edge to see: it is only ever cut where it runs off the top of the page. */
-.hero{--red:calc(var(--top) + var(--w)*.753)}
-.hero__red{--rw:max(min(calc(var(--w)*1.3),100vw),calc(var(--red)*1.3));position:absolute;left:0;right:0;top:0;height:var(--red);overflow:hidden;pointer-events:none;transition:transform 1.2s var(--out) .1s}
-.hero__red img{position:absolute;left:50%;bottom:0;width:var(--rw);height:auto;margin-left:calc(var(--rw)/-2);transform-origin:50% 0;animation:red-sway 13s ease-in-out -6.5s infinite alternate paused}
-/* one quiet motion: the curtain leans a little, like cloth in a slow draught. js/hero.js lets it run only while the first screen is in view */
-.hero__red.sway img{animation-play-state:running}
-@keyframes red-sway{from{transform:skewX(-.45deg)}to{transform:skewX(.45deg)}}
-/* the opening: the curtain drops in once while the logo rises */
-.intro .hero__red{transform:translateY(-102%)}
-/* phones: the logo is as wide as the screen, so the curtain is too, and it has its own taller picture */
-@media(max-width:700px){.hero__red{--rw:max(100vw,calc(var(--red)*.79))}}
+/* The first screen: an opera curtain. It hangs shut across the whole screen, then draws to the two sides and the logo comes out. Loaded after css/site.css.
+   --open is how much of each half stays on show once it is drawn: the folds gather at the edge of the stage. */
+.hero{--open:.105;min-height:var(--vh)}
+.hero__red{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* the dark stage behind: one warm light on the logo */
+.hero__glow{position:absolute;inset:0;background:radial-gradient(ellipse 58% 50% at 50% 36%,rgba(176,22,14,.5),rgba(96,10,8,.2) 48%,transparent 74%)}
+.drape{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transform-origin:0 0;transform:scaleX(var(--open));transition:transform 2s cubic-bezier(.66,0,.18,1) .3s}
+.drape--l{left:0}.drape--r{right:0;transform-origin:100% 0}
+.drape img{position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;transform-origin:50% 0;animation:red-sway 11s ease-in-out -5.5s infinite alternate paused}
+.drape--r img{left:-100%;animation-delay:-2s}
+/* the shadow where the two halves meet, and the fall of light across each one */
+.drape::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 22%,transparent 80%,rgba(0,0,0,.7))}.drape--r::after{transform:scaleX(-1)}
+.hero__val{position:absolute;left:-2%;top:0;width:104%;max-width:none;height:auto;transform:translateY(-40%);filter:drop-shadow(0 12px 16px rgba(0,0,0,.65))}
+/* one quiet motion: the cloth leans a little, like a curtain in a slow draught. js/hero.js lets it run only while the first screen is in view */
+.hero__red.sway .drape img{animation-play-state:running}
+@keyframes red-sway{from{transform:skewX(-.5deg)}to{transform:skewX(.5deg)}}
+/* the opening: shut, with the logo waiting behind it */
+.intro .drape{transform:none;transition:none}
+.hero .big{transition:transform 1.5s var(--out) .75s,opacity .7s .75s}.intro .hero .big{transform:translateY(5svh) scale(.8);opacity:0;transition:none}
+.hero__low{transition:opacity .8s 1.1s}.intro .hero__low{opacity:0;transition:none}.still .hero__low{transition:none}
+@media(max-width:1023px){.hero{--open:.13}.hero__val{left:-22%;width:144%;transform:translateY(-34%)}}
+@media(max-width:700px){.hero{--open:.15}.hero__val{left:-55%;width:210%;transform:translateY(-30%)}}
+.still .drape,.still .hero .big{transition:none}.still .drape img{animation:none}
